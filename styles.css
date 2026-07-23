@@ -731,6 +731,10 @@ body {
   transform: translateY(-4px);
 }
 
+.contact-download {
+  display: none !important;
+}
+
 @media (max-width: 900px) {
   .home-section {
     box-sizing: border-box;
@@ -853,6 +857,10 @@ body {
 }
 
 @media (max-width: 600px) {
+  .contact-download {
+    display: flex !important;
+  }
+
   .contact-me {
     height: 100vh;
     min-height: 100vh;
