@@ -298,10 +298,6 @@ html {
   background-color: red;
 }
 @media (max-width: 600px) {
-  .contact-me {
-    height: 80vh;
-  }
-
   .marquee-wrapper--bottom {
     -webkit-text-stroke-width: 1px;
   }
@@ -858,7 +854,10 @@ body {
 
 @media (max-width: 600px) {
   .contact-me {
-    min-height: 80vh;
+    height: 100vh;
+    min-height: 100vh;
+    height: 100dvh;
+    min-height: 100dvh;
     padding: 8vh 0;
   }
 
