@@ -1,12 +1,31 @@
-@import url("https://fonts.googleapis.com/css2?family=Staatliches&display=swap");
-
+@font-face {
+  font-family: Montserrat;
+  src: url("./assets/fonts/Montserrat-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: Doto;
   src: url("./assets/fonts/Doto-VariableFont_ROND\,wght.ttf");
 }
 @font-face {
+  font-family: Montserrat;
+  src: url("./assets/fonts/Montserrat-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: Montserrat-ExtraBold;
   src: url("./assets/fonts/Montserrat-ExtraBold.ttf");
+}
+@font-face {
+  font-family: Montserrat;
+  src: url("./assets/fonts/Montserrat-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 @font-face {
   font-family: Montserrat-SemiBold;
@@ -95,24 +114,66 @@ body {
   background-color: black;
   color: white;
   height: 100vh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* Uno arriba, otro abajo */
-  align-items: center;
+  justify-content: space-around;
   font-family: "Montserrat", sans-serif;
   text-transform: uppercase;
 }
 
 .contact-line {
-  font-size: 10vw; /* Escalable y en una línea */
+  flex: none;
+  font-size: clamp(4.5rem, 8vw, 9rem);
   font-weight: 800;
+  line-height: 0.85;
   white-space: nowrap;
   margin: 0;
 }
 
-.inverted {
-  transform: rotate(180deg);
+.marquee-wrapper {
+  width: 110%;
+  margin-left: -5%;
+  overflow: hidden;
 }
+
+.marquee-wrapper--top {
+  transform: rotate(-3deg);
+}
+
+.marquee-wrapper--bottom {
+  color: transparent;
+  -webkit-text-stroke: 2px white;
+  transform: rotate(3deg);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  will-change: transform;
+}
+
+
+.marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+
+.contact-dot {
+  flex: none;
+  padding: 0 0.18em;
+  color: #ff2b2b;
+  font-size: clamp(2.5rem, 5vw, 5.5rem);
+  line-height: 1;
+  -webkit-text-stroke: 0;
+}
+.hero-heading {
+  display: contents;
+}
+
 .heading {
   font-size: 220px;
   font-family: "Montserrat-ExtraBold", sans-serif;
@@ -236,9 +297,635 @@ html {
 .project-button:hover {
   background-color: red;
 }
-.marquee {
-  width: 100%;
+@media (max-width: 600px) {
+  .contact-me {
+    height: 80vh;
+  }
+
+  .marquee-wrapper--bottom {
+    -webkit-text-stroke-width: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+    transform: translateX(-12%);
+  }
+}
+/* Portfolio refresh */
+:root {
+  --ink: #111118;
+  --paper: #f4f3ee;
+  --accent: #ff3b30;
+}
+
+body {
+  font-family: "Montserrat-SemiBold", sans-serif;
+}
+
+.hero-heading {
+  display: contents;
+}
+
+.heading {
+  font-size: clamp(5rem, 15vw, 13.75rem);
+  line-height: 0.78;
+  letter-spacing: -0.06em;
+}
+
+.about-me {
+  padding: 0 clamp(1.5rem, 6vw, 6rem);
+  box-sizing: border-box;
+}
+
+.about-me article {
+  font-size: clamp(1.15rem, 2.1vw, 2rem);
+}
+
+.projectsWrapper {
+  position: relative;
   overflow: hidden;
-  white-space: nowrap;
+  background: var(--paper);
+}
+
+.projects-progress {
+  position: absolute;
+  z-index: 20;
+  top: clamp(1rem, 3vw, 2rem);
+  left: 50%;
+  width: min(90vw, 70rem);
+  color: var(--ink);
+  transform: translateX(-50%);
+  mix-blend-mode: difference;
+  filter: invert(1);
+}
+
+.projects-progress__meta {
   display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.projects-progress__count b {
+  color: var(--accent);
+  font: inherit;
+}
+
+.projects-progress__rail {
+  display: block;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.projects-progress__rail span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
+}
+
+.projects-progress__dots {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -6px;
+}
+
+.projects-progress__dots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: var(--paper);
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.projects-progress__dots button:hover,
+.projects-progress__dots button.is-active {
+  background: var(--accent);
+  transform: scale(1.25);
+}
+
+.project {
+  flex: none;
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.8fr) minmax(28rem, 1.2fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(5.5rem, 10vh, 8rem) clamp(1.5rem, 6vw, 7rem) clamp(2rem, 5vh, 4rem);
+  text-align: left;
+}
+
+.project#p1,
+.project#p3,
+.project#p5,
+.project#p7,
+.project--light {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.project#p2,
+.project#p4,
+.project#p6,
+.project--dark {
+  background: var(--ink);
+  color: white;
+}
+
+.project-copy {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 42rem);
+}
+
+.project .project-index {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.project h1 {
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+  font-family: "Montserrat-ExtraBold", sans-serif;
+  font-size: clamp(3.6rem, 7vw, 7.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.065em;
+}
+
+.project .description {
+  max-width: 38rem;
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.project .project-result {
+  margin: 1.5rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+}
+
+.project .technologies {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  opacity: 0.72;
+}
+
+.project-button {
+  display: inline-flex;
+  gap: 1.4rem;
+  align-items: center;
+  margin-top: 2rem;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.project-button:hover {
+  background: var(--accent);
+  color: white;
+  transform: translateY(-3px);
+}
+
+.project-button span {
+  font-size: 1.1em;
+}
+
+.project-visual {
+  position: relative;
+  width: 100%;
+  height: min(68vh, 43rem);
+  min-height: 25rem;
+  perspective: 1200px;
+}
+
+.mockup {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.24);
+}
+
+.mockup--desktop {
+  top: 7%;
+  left: 0;
+  width: 92%;
+  max-height: 75%;
+  border-radius: 0.8rem;
+  transform: rotateY(-5deg) rotateZ(-1deg);
+}
+
+.mockup--phone {
+  width: clamp(11rem, 19vw, 17rem);
+  height: auto;
+  aspect-ratio: 9 / 19.5;
+  border: 5px solid #111;
+  border-radius: 1.7rem;
+}
+
+.mockup--phone-front {
+  right: 2%;
+  bottom: 1%;
+  z-index: 3;
+  transform: rotate(3deg);
+}
+
+.mockup--phone-back {
+  right: 20%;
+  bottom: -4%;
+  z-index: 2;
+  transform: rotate(-4deg) scale(0.92);
+}
+
+.project-visual--phones {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mockup--control {
+  position: relative;
+  width: clamp(12rem, 19vw, 17rem);
+  height: auto;
+  aspect-ratio: 9 / 19.5;
+  border: 5px solid #08080b;
+  border-radius: 1.7rem;
+}
+
+.mockup--control-left {
+  z-index: 1;
+  margin-right: -2rem;
+  transform: rotate(-7deg) translateY(1.6rem);
+}
+
+.mockup--control-center {
+  z-index: 3;
+  transform: translateY(-1rem);
+}
+
+.mockup--control-right {
+  z-index: 2;
+  margin-left: -2rem;
+  transform: rotate(7deg) translateY(1.6rem);
+}
+
+.project-visual--wanna,
+.project-visual--chiper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mockup--wanna {
+  position: relative;
+  width: min(100%, 47rem);
+  max-height: 68vh;
+  object-fit: contain;
+  border: 0;
+  box-shadow: none;
+  transform: rotate(-1deg);
+}
+
+.mockup--chiper {
+  position: relative;
+  width: min(112%, 55rem);
+  max-width: none;
+  max-height: 70vh;
+  object-fit: contain;
+  border: 0;
+  box-shadow: none;
+  transform: rotate(1deg);
+}
+
+.project-visual--infoplus {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mockup--info {
+  position: relative;
+  width: clamp(11rem, 18vw, 16rem);
+  height: auto;
+  aspect-ratio: 1 / 2;
+  border: 5px solid #17171d;
+  border-radius: 1.6rem;
+}
+
+.mockup--info-left {
+  z-index: 1;
+  margin-right: -2.5rem;
+  transform: rotate(-7deg) translateY(1.5rem);
+}
+
+.mockup--info-center {
+  z-index: 3;
+  transform: translateY(-1rem);
+}
+
+.mockup--info-right {
+  z-index: 2;
+  margin-left: -2.5rem;
+  transform: rotate(7deg) translateY(1.5rem);
+}
+.project-visual--siloreal {
+  overflow: visible;
+}
+
+.mockup--silo {
+  top: 50%;
+  width: clamp(11rem, 18vw, 16rem);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border: 4px solid #182612;
+  border-radius: 1.5rem;
+  box-shadow: 0 2rem 5rem rgba(19, 48, 11, 0.3);
+}
+
+.mockup--silo-left {
+  left: 3%;
+  z-index: 1;
+  transform: translateY(-48%) rotate(-7deg);
+}
+
+.mockup--silo-center {
+  left: 50%;
+  z-index: 3;
+  transform: translate(-50%, -52%) scale(1.05);
+}
+
+.mockup--silo-right {
+  right: 3%;
+  z-index: 2;
+  transform: translateY(-48%) rotate(7deg);
+}
+.contact-me {
+  align-items: center;
+  justify-content: space-between;
+  padding: 7vh 0;
+  box-sizing: border-box;
+}
+
+.contact-actions {
+  position: relative;
+  z-index: 4;
+  width: min(88vw, 62rem);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.contact-actions p {
+  margin: 0 0 1.5rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  letter-spacing: 0.16em;
+}
+
+.contact-actions nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.contact-actions a {
+  display: flex;
+  gap: 1.4rem;
+  justify-content: space-between;
+  min-width: 8rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  color: white;
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.contact-actions a:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  transform: translateY(-4px);
+}
+
+@media (max-width: 900px) {
+  .home-section {
+    box-sizing: border-box;
+    padding: 4rem 1.25rem 2rem;
+  }
+
+  .hero-heading {
+  display: contents;
+}
+
+.heading {
+    font-size: clamp(5rem, 23vw, 10rem);
+  }
+
+  .icon-row {
+    margin-right: 0;
+  }
+
+  .about-me p {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .project {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 1.25rem;
+    padding: 5.5rem 1.25rem 1.5rem;
+  }
+
+  .project h1 {
+    font-size: clamp(3.5rem, 16vw, 6rem);
+  }
+
+  .project .description {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .project .project-result,
+  .project .technologies {
+    font-size: 0.72rem;
+  }
+
+  .project-button {
+    margin-top: 1.15rem;
+    padding: 0.72rem 1rem;
+  }
+
+  .project-visual {
+    min-height: 18rem;
+    height: 40vh;
+  }
+
+  .mockup--desktop {
+    top: 2%;
+    width: 90%;
+  }
+
+  .mockup--phone {
+    width: clamp(8.5rem, 34vw, 10rem);
+    height: auto;
+    border-width: 3px;
+    border-radius: 1.2rem;
+  }
+
+  .mockup--phone-back {
+    right: 18%;
+  }
+
+  .mockup--control {
+    width: clamp(8.5rem, 34vw, 10rem);
+    height: auto;
+    border-width: 3px;
+    border-radius: 1.2rem;
+  }
+
+  .mockup--wanna {
+    width: min(100%, 29rem);
+    max-height: 38vh;
+  }
+
+  .mockup--chiper {
+    width: min(118%, 32rem);
+    max-height: 39vh;
+  }
+
+  .mockup--info {
+    width: clamp(8.5rem, 34vw, 10rem);
+    border-width: 3px;
+    border-radius: 1.1rem;
+  }
+
+  .mockup--info-left {
+    margin-right: -3.75rem;
+  }
+
+  .mockup--info-right {
+    margin-left: -3.75rem;
+  }
+  .mockup--silo {
+    width: clamp(8rem, 35vw, 10rem);
+    border-width: 3px;
+    border-radius: 1rem;
+  }
+
+  .mockup--silo-left {
+    left: -2%;
+  }
+
+  .mockup--silo-right {
+    right: -2%;
+  }
+  .mockup--control-left {
+    margin-right: -3.5rem;
+  }
+
+  .mockup--control-right {
+    margin-left: -3.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-me {
+    min-height: 80vh;
+    padding: 8vh 0;
+  }
+
+  .contact-actions p {
+    margin-bottom: 1rem;
+  }
+
+  .contact-actions nav {
+    gap: 0.5rem;
+  }
+
+  .contact-actions a {
+    min-width: auto;
+    padding: 0.8rem 1rem;
+  }
+
+  .contact-line {
+    font-size: clamp(3rem, 14vw, 4.5rem);
+  }
+
+  .contact-dot {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-button,
+  .contact-actions a,
+  .projects-progress__dots button {
+    transition: none;
+  }
+}
+/* Keyboard accessibility */
+.skip-link {
+  position: fixed;
+  z-index: 999;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  transform: translateY(-180%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:where(a, button):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.projects-progress__dots button {
+  min-width: 16px;
+  min-height: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skip-link {
+    transition: none;
+  }
 }
